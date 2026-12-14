@@ -150,3 +150,35 @@
 #menuToggle i:empty::before{content:"\2630"}
 #backToTop i:empty::before{content:"\2191"}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.animated-bg{animation:none}.projects-marquee{overflow-x:auto}.projects-track{transform:none!important}.card-basic,.lang-btn,[data-aos]{transition:none!important}[data-aos]{opacity:1!important;transform:none!important}}
+
+/* Content heading hierarchy across the portfolio pages. */
+:root {
+  --portfolio-font: 'Noto Sans JP', Inter, sans-serif;
+  --heading-section-size: 1.875rem;
+  --heading-subsection-size: 1.5rem;
+}
+html:lang(en) { --portfolio-font: Inter, 'Noto Sans JP', sans-serif; }
+html:lang(zh) { --portfolio-font: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+html:lang(ko) { --portfolio-font: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+html:lang(ko) body { font-family: var(--portfolio-font); }
+main :is(.heading-section, .heading-subsection, .heading-cover, .heading-card, .heading-company, .heading-role, .heading-tool) {
+  font-family: var(--portfolio-font);
+}
+main .heading-section { font-size: var(--heading-section-size); font-weight: 700; line-height: 1.25; }
+main .heading-subsection { font-size: var(--heading-subsection-size); font-weight: 700; line-height: 1.35; }
+main .heading-card { font-size: 1.125rem; font-weight: 600; line-height: 1.4; }
+main .heading-company { font-size: 1rem; font-weight: 700; line-height: 1.375; }
+main :is(.heading-role, .heading-tool) { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .heading-card, .heading-company, .heading-role) {
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+@media (max-width: 767px) {
+  :root { --heading-section-size: 1.75rem; --heading-subsection-size: 1.375rem; }
+}
+
+@media (max-width: 767px) {
+  header > nav { padding-inline: .75rem; }
+  .lang-switch { gap: 0; padding-inline: 0; }
+  .lang-btn { min-width: 2.25rem; min-height: 2.5rem; padding-inline: 0; }
+}
