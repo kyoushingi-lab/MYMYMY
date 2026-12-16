@@ -15,12 +15,8 @@
     /* Swiper 主题 */
     .swiper-pagination-bullet{background:#4f46e5!important;opacity:.5}
     .swiper-pagination-bullet-active{background:#4f46e5!important;opacity:1}
-    .swiper-button-next,.swiper-button-prev{color:#4f46e5!important;fill:#4f46e5!important;stroke:#4f46e5!important;transition:color .3s}
-    .swiper-button-next:hover,.swiper-button-prev:hover{color:#4338ca!important}
     .dark .swiper-pagination-bullet{background:#818cf8!important}
     .dark .swiper-pagination-bullet-active{background:#818cf8!important}
-    .dark .swiper-button-next,.dark .swiper-button-prev{color:#818cf8!important;fill:#818cf8!important;stroke:#818cf8!important}
-    .dark .swiper-button-next:hover,.dark .swiper-button-prev:hover{color:#a5b4fc!important}
 
     /* 语言切换 */
     .lang-switch{display:inline-flex;align-items:center;gap:1rem;padding:.35rem .6rem;border-radius:9999px;background:transparent;border:none}
@@ -145,7 +141,17 @@
   
 .multiline-i18n{white-space:pre-line}
 .lang-btn:focus-visible,.tab-link:focus-visible,#darkToggle:focus-visible,#menuToggle:focus-visible,#backToTop:focus-visible,.card-basic:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
-.projects-marquee:focus-within{overflow-x:auto}
+.projects-marquee {
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  user-select: none;
+}
+.projects-marquee[data-dragging],
+.projects-marquee[data-dragging] a { cursor: grabbing; }
+.projects-marquee:has(:focus-visible) { overflow-x: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .projects-marquee { touch-action: auto; }
+}
 #darkToggle i:empty::before{content:"\25D0"}
 #menuToggle i:empty::before{content:"\2630"}
 #backToTop i:empty::before{content:"\2191"}
