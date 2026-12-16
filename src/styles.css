@@ -219,14 +219,39 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
   min-width: 0;
   padding: 1rem;
 }
-.showcase-grid .showcase-preview {
+.work-poster-grid {
+  max-width: 56rem;
+}
+@media (max-width: 767px) {
+  .work-poster-grid { max-width: 18rem; }
+}
+
+.showcase-grid .showcase-preview,
+.showcase-media {
   display: block;
   width: 100%;
+  aspect-ratio: 16 / 9;
+}
+.showcase-grid .showcase-preview {
   height: auto;
-  aspect-ratio: 460 / 215;
   object-fit: contain;
 }
-.showcase-caption { min-block-size: 6.5rem; overflow-wrap: anywhere; }
+.showcase-media {
+  overflow: hidden;
+  border-radius: .5rem;
+}
+.showcase-media .showcase-preview {
+  height: 100%;
+  aspect-ratio: auto;
+  transform: scale(var(--preview-scale, 1));
+}
+/* Scale artwork with blank margins without enlarging the preview frame. */
+#works .showcase-preview[src$="/yahiro_event.png"] { --preview-scale: 1.85; }
+#works .showcase-preview:is([src$="/ctw_game1.png"], [src$="/ctw_game2.png"]) { --preview-scale: 1.24; }
+#works .showcase-preview[src$="/a-qa.png"] { --preview-scale: 1.06; }
+#works .showcase-preview[src$="/a-calc.png"] { --preview-scale: 1.04; }
+#works .showcase-preview[src$="/codex-acceptance-tool.png"] { --preview-scale: 1.42; }
+.showcase-caption { min-block-size: 4.75rem; overflow-wrap: anywhere; }
 .showcase-card > p.showcase-caption { display: grid; place-content: center; }
 .showcase-caption > p { margin-top: .25rem; }
 @media (min-width: 640px) {
