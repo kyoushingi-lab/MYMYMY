@@ -17,6 +17,17 @@
 
   <link href="assets/site.css" rel="stylesheet">
   <style>
+    #portfolio .showcase-grid { grid-auto-rows: 1fr; }
+    #oshigoods .fan-grid[data-match-flowers] > .showcase-card {
+      height: var(--flowers-card-height);
+    }
+    #oshigoods .fan-grid[data-match-flowers] > .showcase-card > .showcase-media {
+      flex: 1 1 0;
+      min-height: 0;
+      height: 0;
+      aspect-ratio: auto;
+    }
+    #oshigoods .fan-grid[data-match-flowers] .showcase-caption { flex: none; }
     .resume-disclosure {
       width: fit-content;
       max-width: 100%;
@@ -839,5 +850,24 @@
 <script defer src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
 <script defer src="assets/site.js"></script>
+<script>
+  {
+    const fanGrid = document.querySelector('#oshigoods .fan-grid');
+    const flowersCards = document.querySelectorAll('#portfolio .showcase-grid > .showcase-card');
+    if (fanGrid && flowersCards.length && typeof ResizeObserver !== 'undefined') {
+      const matchFlowersHeight = () => {
+        const height = Math.max(...Array.from(flowersCards, card =>
+          card.offsetHeight ? parseFloat(getComputedStyle(card).height) : 0
+        ));
+        if (!height) return;
+        fanGrid.style.setProperty('--flowers-card-height', height + 'px');
+        fanGrid.setAttribute('data-match-flowers', '');
+      };
+      const observer = new ResizeObserver(matchFlowersHeight);
+      flowersCards.forEach(card => observer.observe(card));
+      matchFlowersHeight();
+    }
+  }
+</script>
 </body>
 </html>
