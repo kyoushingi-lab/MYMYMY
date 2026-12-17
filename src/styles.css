@@ -295,3 +295,30 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
   min-height: clamp(9rem, 20vw, 14rem);
   aspect-ratio: 21 / 5;
 }
+
+/* Match the fan previews to the feature banners and travel to K-pop artwork. */
+:is(#portfolio, #oshigoods) {
+  container-type:inline-size;
+  --feature-media-height:max(clamp(9rem, 20vw, 14rem), calc((100cqw - 2rem) * 5 / 21));
+}
+:is(#portfolio img[src$="/flowers-pdf-preview.png"], #oshigoods img[src$="/Elysia-goods.png"]) {
+  height:var(--feature-media-height);
+}
+.fan-grid > .showcase-card > :is(.showcase-preview, .showcase-media) {
+  height:var(--feature-media-height);
+}
+#me-basic {
+  container-type:inline-size;
+  --about-media-height:calc((100cqw - 2rem) * 9 / 16);
+}
+@media (min-width:768px) {
+  #me-basic { --about-media-height:calc((100cqw - 3.5rem) * 9 / 32); }
+}
+#me-basic [data-i18n="me.travel.title"] ~ div > .swiper,
+#me-basic [data-i18n="me.travel.title"] ~ iframe {
+  display:block;
+  width:100%;
+  height:var(--about-media-height);
+  transform:none;
+}
+#me-basic [data-i18n="me.travel.title"] ~ div .swiper-slide img { height:100%; }
