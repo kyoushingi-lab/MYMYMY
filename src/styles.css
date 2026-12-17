@@ -288,3 +288,10 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
   :is(#hero, #tab-home) [data-i18n="hero.tagline"] { font-size: 1.125rem; }
   :is(#hero, #tab-home) [data-i18n="hero.roles"] { font-size: 1rem; }
 }
+
+#portfolio img[src$="/flowers-pdf-preview.png"],
+:is(#me, #oshigoods) img[src$="/Elysia-goods.png"] {
+  height: auto;
+  min-height: clamp(9rem, 20vw, 14rem);
+  aspect-ratio: 21 / 5;
+}
