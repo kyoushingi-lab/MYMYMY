@@ -314,6 +314,7 @@ html:lang(ko) :is(.heading-section, .heading-subsection, .heading-cover, .headin
 @media (min-width:768px) {
   #me-basic { --about-media-height:calc((100cqw - 5.5rem) * 9 / 32 - .75px); }
 }
+#me-basic #kpop img,
 #me-basic [data-i18n="me.travel.title"] ~ div > .swiper,
 #me-basic [data-i18n="me.travel.title"] ~ iframe {
   display:block;
